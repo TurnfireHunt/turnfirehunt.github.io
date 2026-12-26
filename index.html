@@ -1,0 +1,81 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Kazuha · 山色有无中</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#faf8f0;color:#192f3b;font:16px/1.85 "Songti SC","Noto Serif CJK SC",serif}header,main,footer,.intro{width:min(86%,1100px);margin:auto}header,nav,.bar,footer,button{display:flex;align-items:center;justify-content:space-between}header{height:88px}strong{font:26px Georgia;letter-spacing:1px}strong:before{content:'山';display:inline-grid;place-items:center;background:#b74732;color:ivory;font:21px serif;width:32px;height:34px;margin-right:12px;border-radius:3px;transform:rotate(-4deg)}nav{gap:34px}button,a{color:inherit;text-decoration:none;font:inherit;cursor:pointer;background:none;border:none;padding:0}nav,aside,footer{font:14px system-ui}button:hover,a:hover,[aria-pressed=true]{color:#ac402b}section{position:relative;height:clamp(460px,39vw,590px);overflow:hidden}canvas{position:absolute;width:100%;height:100%;inset:0;z-index:-1}.intro{padding-top:6%}small{font:12px Georgia;letter-spacing:3px;color:#ab4737}h1{font-size:clamp(42px,5vw,78px);letter-spacing:.12em;font-weight:500;margin:12px 0;line-height:1.45}.intro p{line-height:2;color:#384d55;margin:0}.intro a{display:inline-block;margin-top:26px;border-bottom:1px solid;padding-bottom:3px;font-size:15px}main{padding:54px 0 90px}.bar{border-bottom:1px solid #9aa6a5;padding-bottom:17px}h2{margin:0;font-size:28px;font-weight:500}aside{display:flex;gap:25px}aside button{padding:6px 0;border-bottom:2px solid transparent}[aria-pressed=true]{border-color:#b74732}article button{width:100%;text-align:left;padding:23px 0;border-bottom:1px solid #dadcd5;font-size:21px;gap:20px}em{font:14px system-ui;color:#61767b;width:11%}b{font-weight:400;flex:1}i{font:22px Georgia}footer{padding:24px 0;border-top:1px solid #ccc}dialog{border:0;background:#faf8f0;color:inherit;width:min(630px,92%);padding:42px;line-height:2;border-radius:5px}dialog::backdrop{background:#13263288}dialog button{float:right;font-size:26px}dialog h2{margin:15px 0}dialog p{white-space:pre-line}
+@media(max-width:680px){header{height:70px}nav{gap:16px}strong{font-size:21px}.intro{padding-top:38px}.intro p{font-size:14px}section{height:500px}.bar{align-items:start;flex-direction:column;gap:8px;padding-bottom:6px}main{padding-top:30px}article button{font-size:17px;gap:10px}em{width:52px;font-size:12px}dialog{padding:24px}h1{font-size:10vw}}
+aside{flex-wrap:wrap;gap:4px clamp(12px,3vw,25px)}.empty{text-align:center;padding:42px 0;color:#526972}.empty span{font-size:38px}.empty h3{font-weight:500;color:#192f3b;margin:0 0 10px}
+summary{cursor:pointer;padding:14px 0;font-size:22px}
+summary::marker{color:#ae523e;font-size:13px}
+summary:hover{color:#ac402b}
+details details{margin-left:6px;padding-left:clamp(14px,3vw,32px);border-left:1px solid #d5d9d2}
+details details summary{font-size:18px;padding:8px 0}
+details p{color:#61767b;font-size:14px;margin:6px 0;padding:0 0 14px 20px}
+article em{width:auto}
+.book{display:flex;align-items:center;gap:24px;padding:22px 0;font-size:22px;border-bottom:1px solid #dadcd5}.book i{margin-left:auto}</style>
+<header id="top"><strong>Kazuha</strong><nav><a href="#notes">札记</a><button id="about">关于我</button></nav></header>
+<section><canvas aria-hidden="true"></canvas><div class="intro"><small>KAZUHA’S JOURNAL</small><h1>山色有无中</h1><p>你好，我是 Kazuha，<br>这里写数学、读过的诗，也写自己的故事。</p><a href="#notes">翻阅札记　↓</a></div></section>
+<main id="notes"><div class="bar"><h2>个人札记</h2><aside></aside></div><article></article></main><footer>© Kazuha<a href="#top">回到顶部 ↑</a></footer>
+<dialog><button aria-label="关闭" onclick="this.parentNode.close()">×</button><small></small><h2></h2><p></p></dialog>
+
+<script>
+const $=s=>document.querySelector(s),c=$('canvas'),g=c.getContext('2d')
+function paint(){
+let w=c.clientWidth,h=c.clientHeight,d=Math.min(2,devicePixelRatio),m=w<680,seed=73,R=()=> (seed=seed*16807%2147483647)/2147483647
+c.width=w*d;c.height=h*d;g.scale(d,d)
+let x0=w*.755,y0=h*(m?.55:.24)
+g.fillStyle='#cf5840';g.beginPath();g.arc(x0,y0,m?27:43,0,7);g.fill()
+for(let j=0;j<6;j++){
+let arr=[],z=0
+for(let x=0;x<w;x++){
+let u=x/w,F=Math.sin;z=z*.92+R()*3-1.5
+let peak=.27*Math.exp(-(((u-.87+.035*j)/.16)**2))+.14*Math.exp(-(((u-.62-.035*j)/.11)**2))
+let y=.78+.066*j-peak-.13*u+.063*F(14*u+j*2)+.028*F(39*u+j)+.012*F(91*u+2*j)+.006*F(208*u+j)
+if(u<.5)y+=.29*(1-u*2)
+if(j>=4)y-=.38*Math.exp(-(((u+.04)/.23)**2))
+arr.push(h*(m?.42+.58*y:y)+z)
+}
+let color=['#ccd8d5','#aac2c6','#83a6b1','#527d91','#305972','#153950'][j],grad=g.createLinearGradient(0,Math.min(...arr),0,h)
+grad.addColorStop(0,color);grad.addColorStop(1,j<4?'#f7f6ed':color)
+g.fillStyle=grad;g.beginPath();g.moveTo(0,h);arr.forEach((y,x)=>g.lineTo(x,y));g.lineTo(w,h);g.fill()
+for(let x=0;x<w;x++){g.fillStyle=R()<.5?'#fff9df24':'#12304720';let l=R()*90;for(let k=0;k<l;k+=2)if(R()<.65)g.fillRect(x-k*.48,arr[x]+k,1,2)}
+}
+g.strokeStyle='#233e4d';g.lineWidth=1.3
+for(let [a,b,s] of [[.59,.32,9],[.62,.28,6],[.644,.31,5],[.57,.37,4]]){let x=a*w,y=h*(m?.4+b*.55:b);g.beginPath();g.moveTo(x-s,y-s*.45);g.quadraticCurveTo(x-2,y-3,x,y);g.quadraticCurveTo(x+2,y-5,x+s,y-s*.7);g.stroke()}
+g.fillStyle='#49361e0b';for(let i=0;i<w*h*.2;i++)g.fillRect(R()*w,R()*h,1,1)
+}
+paint();onresize=paint
+const posts=[]
+function show([cat,title,body]){let box=$('dialog');['small','h2','p'].forEach((s,i)=>box.querySelector(s).textContent=[cat,title,body][i]);box.showModal()}
+$('#about').onclick=()=>show(['ABOUT','你好，我是 Kazuha','这座小站的名字取自王维的《汉江临泛》，这里是一个INFP的自留地。'])
+const bin='小浣熊的垃圾桶'
+const article=$('article')
+function entry(parent,p){
+ const b=document.createElement('button')
+ b.innerHTML='<em></em><b></b><i>↗</i>'
+ b.children[0].textContent=p[0]
+ b.children[1].textContent=p[1]
+ b.onclick=()=>show(p)
+ parent.append(b)
+}
+function render(t){
+ article.replaceChildren()
+ if(t===bin){
+ article.innerHTML='<div class="empty"><span aria-hidden="true">🦝</span><h3>小浣熊的垃圾桶</h3>这里收藏我和 ChatGPT 的有趣对话。<br>小浣熊还在翻找中。</div>'
+ }
+ if(t==='全部'||t==='创作'){
+ article.innerHTML='<a class="book" href="waking/book.html"><em>创作</em>《醒世录》<i>→</i></a>'
+ }
+ for(const post of posts)if(t==='全部'||post[0]===t)entry(article,post)
+ if(!article.childElementCount)article.innerHTML='<div class="empty">暂无札记</div>'
+}
+for(const t of new Set(['全部','数学','读书','创作',bin,...posts.map(p=>p[0])])){
+ const btn=document.createElement('button')
+ btn.textContent=t
+ $('aside').append(btn)
+ btn.onclick=()=>{
+ for(const b of $('aside').children)b.setAttribute('aria-pressed',b===btn)
+ render(t)
+ }
+}
+function selectTab(){if(location.hash==='#writing'){ $('aside').children[3].click();article.parentElement.scrollIntoView() }else $('aside button').click()}
+selectTab();addEventListener('hashchange',()=>{if(location.hash==='#writing')selectTab()})
+</script></html>
